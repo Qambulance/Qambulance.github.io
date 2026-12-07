@@ -1,1 +1,81 @@
-<h1>welcome to qambulance</h1>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17110e">
+  <meta name="description" content="Qambulance — urgent care, delivered with heart.">
+  <title>Qambulance — Care in motion</title>
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/352547987?v=4" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --ink:#fff8f1; --muted:#c0aaa0; --orange:#ff7138; --gold:#ffb347; --bg:#17110e; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:'DM Sans',sans-serif; background:radial-gradient(ellipse at 82% 24%,rgba(255,101,43,.19),transparent 35%),radial-gradient(ellipse at 8% 85%,rgba(255,156,56,.11),transparent 30%),var(--bg); }
+    body:before { content:''; position:fixed; inset:0; pointer-events:none; opacity:.13; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); }
+    .wrap { width:min(1120px,calc(100% - 48px)); margin:auto; position:relative; }
+    header { height:92px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.1); }
+    .brand { display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; font:700 20px 'Space Grotesk',sans-serif; letter-spacing:-.7px; }
+    .brand img { width:42px; height:42px; border-radius:14px; object-fit:cover; box-shadow:0 0 25px rgba(255,113,56,.26); }
+    .brand span { color:var(--orange); }
+    .status { display:flex; align-items:center; gap:9px; color:#e4cfc4; font-size:13px; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#ff8b49; box-shadow:0 0 12px #ff8b49; }
+    main { min-height:calc(100vh - 93px); display:grid; grid-template-columns:1.04fr .96fr; align-items:center; gap:4vw; padding:60px 0 84px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:#ffb280; text-transform:uppercase; font-weight:700; letter-spacing:2px; font-size:11px; }
+    .eyebrow:before { content:''; width:24px; height:1px; background:var(--orange); }
+    h1 { font:700 clamp(52px,7vw,88px)/.99 'Space Grotesk',sans-serif; letter-spacing:-5px; margin:23px 0; max-width:650px; }
+    h1 em { font-style:normal; color:var(--orange); text-shadow:0 5px 35px rgba(255,113,56,.22); }
+    .lead { max-width:475px; color:var(--muted); font-size:17px; line-height:1.75; margin:0 0 32px; }
+    .actions { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .button { display:inline-flex; align-items:center; gap:10px; min-height:52px; border-radius:12px; padding:0 20px; color:#21120c; background:linear-gradient(135deg,#ff9a4a,#ff6533); text-decoration:none; font-weight:700; box-shadow:0 10px 30px rgba(255,103,50,.23); transition:transform .2s,box-shadow .2s; }
+    .button:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(255,103,50,.35); }
+    .button svg { width:18px; height:18px; }
+    .note { color:#b79d91; font-size:12px; }
+    .visual { position:relative; min-height:440px; display:grid; place-items:center; }
+    .glow { position:absolute; width:340px; height:340px; border-radius:50%; background:#ff6a31; filter:blur(105px); opacity:.2; }
+    .orbit { position:absolute; width:min(100%,410px); aspect-ratio:1; border:1px solid rgba(255,161,103,.17); border-radius:50%; }
+    .orbit:before,.orbit:after { content:''; position:absolute; border:1px solid rgba(255,161,103,.12); border-radius:50%; inset:28px; }
+    .orbit:after { inset:58px; }
+    .cross-card { z-index:1; width:min(76%,300px); aspect-ratio:1; border-radius:42px; display:grid; place-items:center; background:linear-gradient(145deg,rgba(255,133,67,.23),rgba(67,35,23,.68)); border:1px solid rgba(255,189,145,.28); box-shadow:inset 0 1px rgba(255,255,255,.16),0 30px 90px rgba(0,0,0,.4),0 0 80px rgba(255,100,45,.12); transform:rotate(-7deg); }
+    .cross-card svg { width:45%; filter:drop-shadow(0 10px 25px rgba(255,103,50,.4)); }
+    .float { position:absolute; z-index:2; padding:12px 15px; border:1px solid rgba(255,255,255,.1); border-radius:13px; background:rgba(38,25,19,.82); backdrop-filter:blur(10px); color:#f5ded2; font-size:12px; box-shadow:0 14px 40px rgba(0,0,0,.22); }
+    .float strong { display:block; margin-top:3px; color:#ffae75; font-size:14px; }
+    .float.one { top:15%; right:0; }.float.two { bottom:16%; left:0; }
+    .pulse { display:inline-block; margin-right:6px; color:#ff7540; }
+    @media(max-width:760px) { .wrap{width:min(100% - 36px,560px)} header{height:76px}.status{font-size:11px} main{grid-template-columns:1fr;padding:66px 0 40px;gap:14px} h1{letter-spacing:-3px;font-size:clamp(54px,13vw,78px)} .lead{font-size:15px}.visual{min-height:330px}.orbit{width:300px}.float.one{right:2%}.float.two{left:2%} }
+    @media(prefers-reduced-motion:reduce) { *,*:before,*:after{scroll-behavior:auto!important;transition:none!important} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://github.com/Qambulance" aria-label="Qambulance organization on GitHub">
+        <img src="https://avatars.githubusercontent.com/u/352547987?v=4" alt="Qambulance organization logo">
+        <div>q<span>ambulance</span></div>
+      </a>
+      <div class="status"><i class="dot" aria-hidden="true"></i> Care in motion</div>
+    </header>
+    <main>
+      <section>
+        <div class="eyebrow">Here when it matters</div>
+        <h1>Fast care.<br><em>Big heart.</em></h1>
+        <p class="lead">Meet Qambulance: a fresh take on getting help when you need it. We bring urgency, warmth, and a little fire to better care.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Qambulance">Discover Qambulance <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <span class="note">A little more care, every day.</span>
+        </div>
+      </section>
+      <div class="visual" aria-hidden="true">
+        <div class="glow"></div><div class="orbit"></div>
+        <div class="cross-card">
+          <svg viewBox="0 0 160 160" fill="none"><path d="M62 20h36v42h42v36H98v42H62V98H20V62h42V20Z" fill="url(#fire)"/><path d="M62 20h36v42h42v36H98v42H62V98H20V62h42V20Z" stroke="#FFD0A8" stroke-opacity=".72" stroke-width="3"/><defs><linearGradient id="fire" x1="32" y1="20" x2="130" y2="140" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC16B"/><stop offset="1" stop-color="#FF6034"/></linearGradient></defs></svg>
+        </div>
+        <div class="float one"><span class="pulse">✦</span>Driven by care<strong>Always in your corner</strong></div>
+        <div class="float two">A brighter kind of help<strong>People first. Always.</strong></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
