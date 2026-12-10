@@ -1,3 +1,7 @@
+<script>
+  import { resolve } from '$app/paths';
+</script>
+
 <svelte:head>
   <title>Get Qambulance — Android</title>
   <meta name="description" content="Explore Qambulance for Android, its source code, and releases on GitHub." />
@@ -30,8 +34,8 @@
 </aside>
 
 <div class="more-links">
-  <a href="/features"><span>EXPLORE</span><strong>What the app can do →</strong></a>
-  <a href="/how-it-works"><span>GETTING STARTED</span><strong>How it works →</strong></a>
+  <a href={`${resolve('/features')}/`}><span>EXPLORE</span><strong>What the app can do →</strong></a>
+  <a href={`${resolve('/how-it-works')}/`}><span>GETTING STARTED</span><strong>How it works →</strong></a>
 </div>
 
 <style>

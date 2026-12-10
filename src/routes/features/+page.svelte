@@ -1,3 +1,7 @@
+<script>
+  import { resolve } from '$app/paths';
+</script>
+
 <svelte:head>
   <title>Features — Qambulance</title>
   <meta name="description" content="Explore maps, hospital search, details, directions, and map customisation in Qambulance for Android." />
@@ -51,7 +55,7 @@
 <div class="page-cta">
   <p class="eyebrow">Ready when you are</p>
   <h2>Explore the app and its source.</h2>
-  <a class="button" href="/download">See download options <span aria-hidden="true">→</span></a>
+  <a class="button" href={`${resolve('/download')}/`}>See download options <span aria-hidden="true">→</span></a>
 </div>
 
 <style>
