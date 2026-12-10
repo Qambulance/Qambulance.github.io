@@ -1,12 +1,16 @@
 <script>
+  import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
+  /** @type {Array<{ href: '/' | '/features' | '/how-it-works' | '/about', label: string }>} */
   const links = [
     { href: '/', label: 'Home' },
     { href: '/features', label: 'Features' },
     { href: '/how-it-works', label: 'How it works' },
     { href: '/about', label: 'About' }
   ];
+  /** @param {'/' | '/features' | '/how-it-works' | '/about' | '/download'} href */
+  const pageHref = (href) => href === '/' ? resolve('/') : `${resolve(href)}/`;
 </script>
 
 <svelte:head>
@@ -15,17 +19,17 @@
 
 <div class="site-shell">
   <header class="site-header">
-    <a class="brand" href="/" aria-label="Qambulance home">
+    <a class="brand" href={pageHref('/')} aria-label="Qambulance home">
       <img src="https://avatars.githubusercontent.com/u/352547987?v=4" alt="" />
       <span>q<span class="brand-accent">ambulance</span></span>
     </a>
     <nav aria-label="Main navigation">
       {#each links as link}
-        <a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
+        <a href={pageHref(link.href)} aria-current={page.route.id === link.href ? 'page' : undefined}>
           {link.label}
         </a>
       {/each}
-      <a class="nav-cta" href="/download">Get the app <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href={pageHref('/download')}>Get the app <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -34,11 +38,11 @@
   </main>
 
   <footer class="site-footer">
-    <a class="footer-brand" href="/">Qambulance</a>
+    <a class="footer-brand" href={pageHref('/')}>Qambulance</a>
     <p>Care in motion. Made for the moments that matter.</p>
     <div class="footer-links">
-      <a href="/features">Explore features</a>
-      <a href="/download">Android app</a>
+      <a href={pageHref('/features')}>Explore features</a>
+      <a href={pageHref('/download')}>Android app</a>
       <a href="https://github.com/Qambulance/Android" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
     <small>© {new Date().getFullYear()} Qambulance</small>

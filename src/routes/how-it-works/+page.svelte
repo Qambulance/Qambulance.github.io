@@ -1,3 +1,7 @@
+<script>
+  import { resolve } from '$app/paths';
+</script>
+
 <svelte:head>
   <title>How it works — Qambulance</title>
   <meta name="description" content="Choose a search location, explore nearby hospitals, and open details or directions with Qambulance." />
@@ -32,7 +36,7 @@
   <div><strong>Connected to useful map services</strong><p>Hospital search uses the Qambulance backend. Place lookup uses Photon and OpenStreetMap. Map styles include OpenFreeMap, CARTO, and Esri satellite imagery; these features require an internet connection.</p></div>
 </aside>
 
-<div class="bottom-link"><a href="/features">Take a closer look at all features <span aria-hidden="true">→</span></a></div>
+<div class="bottom-link"><a href={`${resolve('/features')}/`}>Take a closer look at all features <span aria-hidden="true">→</span></a></div>
 
 <style>
   .page-intro { max-width: 690px; padding: 80px 0 45px; }

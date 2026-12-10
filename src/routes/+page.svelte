@@ -1,3 +1,7 @@
+<script>
+  import { resolve } from '$app/paths';
+</script>
+
 <svelte:head>
   <title>Qambulance — Find care near you</title>
   <meta name="description" content="Explore nearby hospitals on a map or in a list with Qambulance for Android." />
@@ -11,8 +15,8 @@
       Qambulance helps you find hospitals around you or a place you choose, with useful details and directions close at hand.
     </p>
     <div class="actions">
-      <a class="button" href="/download">Explore the Android app <span aria-hidden="true">↗</span></a>
-      <a class="text-link" href="/features">See what it can do <span aria-hidden="true">→</span></a>
+      <a class="button" href={`${resolve('/download')}/`}>Explore the Android app <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href={`${resolve('/features')}/`}>See what it can do <span aria-hidden="true">→</span></a>
     </div>
     <div class="quick-facts" aria-label="App highlights">
       <span><b>01</b> Map or list</span>
@@ -47,19 +51,19 @@
 </section>
 
 <section class="pathways" aria-label="Explore Qambulance">
-  <a class="path-card" href="/features">
+  <a class="path-card" href={`${resolve('/features')}/`}>
     <span class="card-number">01 / FEATURES</span>
     <strong>Tools for finding nearby care</strong>
     <span>Maps, place search, useful hospital details, and more.</span>
     <span class="path-arrow" aria-hidden="true">↗</span>
   </a>
-  <a class="path-card" href="/how-it-works">
+  <a class="path-card" href={`${resolve('/how-it-works')}/`}>
     <span class="card-number">02 / HOW IT WORKS</span>
     <strong>Start with a place</strong>
     <span>Use device location or search for a place to explore nearby hospitals.</span>
     <span class="path-arrow" aria-hidden="true">↗</span>
   </a>
-  <a class="path-card" href="/download">
+  <a class="path-card" href={`${resolve('/download')}/`}>
     <span class="card-number">03 / GET THE APP</span>
     <strong>Take Qambulance with you</strong>
     <span>Explore the Android project and available releases on GitHub.</span>
