@@ -9,7 +9,7 @@
     { href: '/how-it-works', label: 'How it works' },
     { href: '/about', label: 'About' }
   ];
-  /** @param {'/' | '/features' | '/how-it-works' | '/about' | '/download'} href */
+  /** @param {'/' | '/features' | '/how-it-works' | '/about' | '/download' | '/privacy-policy'} href */
   const pageHref = (href) => href === '/' ? resolve('/') : `${resolve(href)}/`;
 </script>
 
@@ -43,6 +43,7 @@
     <div class="footer-links">
       <a href={pageHref('/features')}>Explore features</a>
       <a href={pageHref('/download')}>Android app</a>
+      <a href={pageHref('/privacy-policy')}>Privacy policy</a>
       <a href="https://github.com/Qambulance/Android" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
     <small>© {new Date().getFullYear()} Qambulance</small>
